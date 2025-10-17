@@ -23,6 +23,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
+
+import androidx.annotation.Nullable;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
@@ -354,7 +356,9 @@ public class AuthClient {
             };
             @Override
             public void run() {
-                final Uri fqdn = new Uri.Builder()
+                @Nullable Uri tokenEndpointUri = pool.getTokenEndpointUri();
+
+                final Uri fqdn = tokenEndpointUri != null ? tokenEndpointUri : new Uri.Builder()
                         .scheme(ClientConstants.DOMAIN_SCHEME)
                         .authority(pool.getAppWebDomain())
                         .appendPath(ClientConstants.DOMAIN_PATH_OAUTH2)
@@ -456,7 +460,9 @@ public class AuthClient {
 
             @Override
             public void run() {
-                final Uri fqdn = new Uri.Builder()
+                @Nullable Uri tokenEndpointUri = pool.getTokenEndpointUri();
+
+                final Uri fqdn = tokenEndpointUri != null ? tokenEndpointUri : new Uri.Builder()
                         .scheme(ClientConstants.DOMAIN_SCHEME)
                         .authority(pool.getAppWebDomain())
                         .appendPath(ClientConstants.DOMAIN_PATH_OAUTH2)
